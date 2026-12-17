@@ -95,7 +95,7 @@ X-PAYMENT: &lt;x402-payment-proof&gt;
 
 {
   "url": "https://example.com",
-  "extract": "text"
+  "format": "text"
 }</pre>
     </div>
   </div>
@@ -108,28 +108,24 @@ X-PAYMENT: &lt;x402-payment-proof&gt;
         <p style="color:#888;">Any public URL to scrape. Must be a valid http/https URL.</p>
       </div>
       <div class="card">
-        <h3>extract <span style="color:#666">optional</span></h3>
-        <p style="color:#888;">What to extract: <code>text</code> (default), <code>html</code>, <code>links</code>, <code>meta</code>, <code>full</code></p>
+        <h3>format <span style="color:#666">optional</span></h3>
+        <p style="color:#888;">Output format: <code>text</code> (default), <code>html</code>, or <code>links</code></p>
       </div>
-      <div class="card">
-        <h3>timeout <span style="color:#666">optional</span></h3>
-        <p style="color:#888;">Timeout in milliseconds. Min 1000, max 15000. Default 8000.</p>
-      </div>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <h3>Limits</h3>
+      <p style="color:#888;">The page fetch times out after 8 seconds. Output is capped at 10,000 characters for <code>text</code>, 50,000 for <code>html</code>, and 200 links for <code>links</code>.</p>
     </div>
   </div>
 
   <div class="section">
     <h2>Example Response</h2>
     <pre>{
-  "protocol": "x402",
-  "version": 2,
-  "priceUSD": "0.01",
   "url": "https://example.com",
-  "status": "ok",
-  "title": "Example Domain",
-  "content": "This domain is for use in illustrative examples...",
-  "wordCount": 42,
-  "elapsed": 312
+  "text": "Example Domain This domain is for use in illustrative examples...",
+  "length": 171,
+  "format": "text",
+  "scraped_at": "2026-12-17T10:30:00.000Z"
 }</pre>
   </div>
 
@@ -155,7 +151,7 @@ X-PAYMENT: &lt;x402-payment-proof&gt;
 circle wallet login --type agent --init
 circle services pay "https://scrapeagent.xyz/api/scrape/x402" \
   -X POST \
-  --data '{"url":"https://example.com","extract":"text"}'</pre>
+  --data '{"url":"https://example.com","format":"text"}'</pre>
   </div>
 
   <div class="section">
